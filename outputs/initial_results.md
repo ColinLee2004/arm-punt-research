@@ -19,10 +19,8 @@ Intervals resample games while holding the fitted drive-value curve and punt mat
 
 At the 30-yard cutoff, the observed branches were: turnover: 18 (6.1%); completion_converts: 70 (23.8%); incomplete_then_punt: 192 (65.3%); completion_touchdown: 13 (4.4%); offensive_penalty_as_incomplete: 1 (0.3%).
 
-With only completed 2022-2025 seasons, the 30-yard estimate was 1.8623 net points (95% game-bootstrap interval 1.4722 to 2.2428; 234 valued candidates).
-
 ## Limitations
 
 This is a first-pass comparison on a common pooled value scale, not a validated play-calling rule. Drive outcomes pool different real score and clock contexts; they are not standardized to the planned canonical Q1 15:00, 0-0 scenario, nor does the value function explicitly value down-and-distance continuation states. Observed throws are selected by play design, quarterback decisions, and defense, so the comparison is not causal. The punt model is pooled and local by starting position, but special cases such as blocks, enforcement, return fumbles, and unusual possession sequences need a dedicated audit. DPI identification is intentionally narrow. 2026 is partial. No precise universal break-even threshold should be inferred from this first pass.
 
-The completed-season sensitivity (2022-2025) is in `season_scope_sensitivity.csv`; pooled punt outcome counts and receiving drive-start position summaries are in `punt_descriptives.csv`. Candidate branch counts/rates are in `candidate_outcomes_by_cutoff.csv`. All tables are under `outputs/tables/`; candidate-level values are in `valued_candidate_plays.csv`.
+Pooled punt outcome counts and receiving drive-start position summaries are in `punt_descriptives.csv`. Candidate branch counts/rates are in `candidate_outcomes_by_cutoff.csv`. All tables are under `outputs/tables/`; candidate-level values are in `valued_candidate_plays.csv`.

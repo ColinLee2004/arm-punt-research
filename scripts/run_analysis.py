@@ -304,25 +304,6 @@ def main():
                   {"metric":"punt_outcomes_without_neutral_ep_value","n_true":len(punts)-valued_punts,"punt_attempts":len(punts),"pct":round((len(punts)-valued_punts)/len(punts),4)}]
     write_csv(OUT/"punt_descriptives.csv",punt_rows)
 
-    complete={2022,2023,2024,2025}; compdr=[d for d in drives if drive_season(d) in complete]
-    comppu=[p for p in punts if int(float(p["season"])) in complete]
-    season_rows=[]
-    for name,ps,ds,pu in [("2022-2026_including_partial",passes,drives,punts),
-                           ("completed_2022-2025",[p for p in passes if int(float(p["season"])) in complete],compdr,comppu)]:
-        dv=value if name=="2022-2026_including_partial" else NeutralStateValue(ds,pbp_path,complete)
-        sample=[]; total=0
-        for p in ps:
-            if not eligible(p,30):continue
-            total+=1; pv,_=pass_value(p,dv,pu); yl=n(p,"yardline_100")
-            base,_=punt_value_at(100-yl if yl is not None else None,pu,dv,complete if name=="completed_2022-2025" else None)
-            if pv is not None and base is not None:sample.append((p.get("game_id",""),pv-base))
-        lo,hi=bootstrap_ci(sample)
-        season_rows.append({"scope":name,"eligible_n":total,"valued_n":len(sample),
-            "mean_delta_net_points":round(avg(x for _,x in sample),4) if sample else "",
-            "game_bootstrap_95ci_low":round(lo,4) if lo is not None else "",
-            "game_bootstrap_95ci_high":round(hi,4) if hi is not None else ""})
-    write_csv(OUT/"season_scope_sensitivity.csv",season_rows)
-
     lines=["# Initial arm-punt research results","",
       "## Design","",
       "Candidates are third-down pass attempts with air yards at or beyond the stated cutoff, charted contested by FTN or flagged as an apparent accepted defensive pass-interference penalty (defense assessed and first-down flag). The primary cutoff is 30 yards; 25, 35, and 40 are reported as requested. This retrospective class does not observe the quarterback's private expectation.","",
@@ -334,13 +315,9 @@ def main():
     maincats=next(r for r in candidate_rows if r["cutoff_air_yards"]==30)
     lines += ["","At the 30-yard cutoff, the observed branches were: " + "; ".join(
       f"{k[2:]}: {v} ({maincats.get('pct_'+k[2:],0):.1%})" for k,v in maincats.items() if k.startswith("n_")) + ".",
-      "","With only completed 2022-2025 seasons, the 30-yard estimate was " +
-      f"{season_rows[1]['mean_delta_net_points']} net points (95% game-bootstrap interval " +
-      f"{season_rows[1]['game_bootstrap_95ci_low']} to {season_rows[1]['game_bootstrap_95ci_high']}; " +
-      f"{season_rows[1]['valued_n']} valued candidates).",
       "","## Limitations","",
       "This is a first-pass comparison on a common pooled value scale, not a validated play-calling rule. Drive outcomes pool different real score and clock contexts; they are not standardized to the planned canonical Q1 15:00, 0-0 scenario, nor does the value function explicitly value down-and-distance continuation states. Observed throws are selected by play design, quarterback decisions, and defense, so the comparison is not causal. The punt model is pooled and local by starting position, but special cases such as blocks, enforcement, return fumbles, and unusual possession sequences need a dedicated audit. DPI identification is intentionally narrow. 2026 is partial. No precise universal break-even threshold should be inferred from this first pass.","",
-      "The completed-season sensitivity (2022-2025) is in `season_scope_sensitivity.csv`; pooled punt outcome counts and receiving drive-start position summaries are in `punt_descriptives.csv`. Candidate branch counts/rates are in `candidate_outcomes_by_cutoff.csv`. All tables are under `outputs/tables/`; candidate-level values are in `valued_candidate_plays.csv`.",""]
+      "Pooled punt outcome counts and receiving drive-start position summaries are in `punt_descriptives.csv`. Candidate branch counts/rates are in `candidate_outcomes_by_cutoff.csv`. All tables are under `outputs/tables/`; candidate-level values are in `valued_candidate_plays.csv`.",""]
     (ROOT/"outputs"/"initial_results.md").write_text("\n".join(lines),encoding="utf-8")
     print("Wrote outputs/initial_results.md and outputs/tables/*.csv")
     for r in result_rows: print(r)

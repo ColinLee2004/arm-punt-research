@@ -10,14 +10,10 @@ Every predicted possession state is evaluated with nflfastR's public EP model at
 
 | Scope | Air-yard cutoff | Eligible | Valued | Mean arm-punt EP | Mean throwaway-punt EP | Mean difference | Game-bootstrap 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 2022_2026_including_partial | 25 | 279 | 279 | 0.515 | -1.077 | 1.591 | [1.214, 1.633] |
-| 2022_2026_including_partial | 30 | 194 | 194 | 0.590 | -1.069 | 1.659 | [1.174, 1.786] |
-| 2022_2026_including_partial | 35 | 137 | 137 | 0.575 | -1.069 | 1.644 | [1.187, 1.754] |
-| 2022_2026_including_partial | 40 | 92 | 92 | 0.556 | -1.032 | 1.588 | [0.946, 1.741] |
-| completed_2022_2025 | 25 | 222 | 222 | 0.596 | -1.096 | 1.693 | [1.280, 1.836] |
-| completed_2022_2025 | 30 | 153 | 153 | 0.648 | -1.093 | 1.741 | [1.275, 1.850] |
-| completed_2022_2025 | 35 | 105 | 105 | 0.648 | -1.090 | 1.738 | [1.138, 1.885] |
-| completed_2022_2025 | 40 | 69 | 69 | 0.574 | -1.030 | 1.604 | [0.891, 1.902] |
+| league_wide | 25 | 279 | 279 | 0.515 | -1.077 | 1.591 | [1.214, 1.633] |
+| league_wide | 30 | 194 | 194 | 0.590 | -1.069 | 1.659 | [1.174, 1.786] |
+| league_wide | 35 | 137 | 137 | 0.575 | -1.069 | 1.644 | [1.187, 1.754] |
+| league_wide | 40 | 92 | 92 | 0.556 | -1.032 | 1.588 | [0.946, 1.741] |
 
 ## Throwaways in the qualifying screen
 

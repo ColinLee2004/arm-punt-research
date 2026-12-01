@@ -1140,20 +1140,11 @@ main <- function() {
   idx_dist <- 0L
   idx_cv <- 0L
 
-  scopes <- list(
-    `2022_2026_including_partial` = passes,
-    completed_2022_2025 = passes[num(passes$season) <= 2025, , drop = FALSE]
-  )
+  scopes <- list(league_wide = passes)
   for (scope_name in names(scopes)) {
     scope_passes <- scopes[[scope_name]]
-    scope_punts <- if (scope_name == "completed_2022_2025") punts[num(punts$season) <= 2025, , drop = FALSE] else punts
+    scope_punts <- punts
     scope_punt_values <- punt_values[match(seq_len(nrow(scope_punts)), seq_len(nrow(punts))), , drop = FALSE]
-    # Keep values aligned after the season filter.
-    if (scope_name == "completed_2022_2025") {
-      pidx <- which(num(punts$season) <= 2025)
-      scope_punt_values <- punt_values[pidx, , drop = FALSE]
-      scope_punt_values$game_id <- scope_punts$game_id
-    }
     for (cutoff in CUTOFFS) {
       cand <- scope_passes[num(scope_passes$air_yards) >= cutoff, , drop = FALSE]
       cand <- cand[complete.cases(cand[, c("air_yards", "ydstogo", "yardline_100")]), , drop = FALSE]
@@ -1199,27 +1190,25 @@ main <- function() {
         delta_ep = delta, missing_conditional_support = scored$missing_support
       )
 
-      if (scope_name == "2022_2026_including_partial") {
-        pr <- as.data.frame(scored$prob, check.names = FALSE)
-        pr$scope <- scope_name
-        pr$cutoff <- cutoff
-        pr$game_id <- cand$game_id
-        pr$nflverse_play_id <- cand$nflverse_play_id
-        idx_prob <- idx_prob + 1L
-        prob_outputs[[idx_prob]] <- pr
-        cr <- as.data.frame(scored$conditional, check.names = FALSE)
-        names(cr) <- paste0("conditional_ep_", names(cr))
-        cr$scope <- scope_name
-        cr$cutoff <- cutoff
-        cr$game_id <- cand$game_id
-        cr$nflverse_play_id <- cand$nflverse_play_id
-        idx_conditional <- idx_conditional + 1L
-        conditional_outputs[[idx_conditional]] <- cr
-        if (nrow(cv$metrics)) {
-          idx_cv <- idx_cv + 1L
-          cv_metric_outputs[[idx_cv]] <- cv$metrics
-          cv_calibration_outputs[[idx_cv]] <- cv$calibration
-        }
+      pr <- as.data.frame(scored$prob, check.names = FALSE)
+      pr$scope <- scope_name
+      pr$cutoff <- cutoff
+      pr$game_id <- cand$game_id
+      pr$nflverse_play_id <- cand$nflverse_play_id
+      idx_prob <- idx_prob + 1L
+      prob_outputs[[idx_prob]] <- pr
+      cr <- as.data.frame(scored$conditional, check.names = FALSE)
+      names(cr) <- paste0("conditional_ep_", names(cr))
+      cr$scope <- scope_name
+      cr$cutoff <- cutoff
+      cr$game_id <- cand$game_id
+      cr$nflverse_play_id <- cand$nflverse_play_id
+      idx_conditional <- idx_conditional + 1L
+      conditional_outputs[[idx_conditional]] <- cr
+      if (nrow(cv$metrics)) {
+        idx_cv <- idx_cv + 1L
+        cv_metric_outputs[[idx_cv]] <- cv$metrics
+        cv_calibration_outputs[[idx_cv]] <- cv$calibration
       }
     }
   }

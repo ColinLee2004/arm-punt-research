@@ -22,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-On third down, a quarterback facing a long distance to gain may attempt a deep pass into tight coverage rather than throw the ball away and preserve the option to punt. This study estimates the league-average expected-points difference between those strategies using National Football League play-by-play data from 2022 through the partial 2026 season. Regularized multinomial models estimate clean pass-outcome and pass-interference probabilities separately; conditional empirical distributions represent the resulting states, including defensive pass-interference enforcement yards. League-wide regression trees model interception-return length, completion yards after catch, and punt value. Resulting possession states are evaluated with the public \texttt{nflfastR} expected-points model under a fixed neutral game context. Eligibility also requires that the public \texttt{nfl4th} model select punt on a hypothetical fourth down following a zero-yard third-down result in more than half of 200 bootstrap draws. For charted-contested targets of at least 30 air yards passing this filter, the estimated arm-punt value exceeds the throwaway-and-punt value by 1.659 expected points per attempt (100-replicate game-bootstrap 95\% interval: 1.174 to 1.786; 194 plays). The completed-seasons-only estimate is 1.741 points (153 plays; interval: 1.275 to 1.850). These are predictive standardized comparisons over observed eligible situations, not causal effects or player-specific recommendations. No eligible play produced a non-converting completion, so the separate fourth-down valuation branch for short completions was not used.
+On third down, a quarterback facing a long distance to gain may attempt a deep pass into tight coverage rather than throw the ball away and preserve the option to punt. This study estimates the league-average expected-points difference between those strategies using National Football League play-by-play data from 2022 through the partial 2026 season. Regularized multinomial models estimate clean pass-outcome and pass-interference probabilities separately; conditional empirical distributions represent the resulting states, including defensive pass-interference enforcement yards. League-wide regression trees model interception-return length, completion yards after catch, and punt value. Resulting possession states are evaluated with the public \texttt{nflfastR} expected-points model under a fixed neutral game context. Eligibility also requires that the public \texttt{nfl4th} model select punt on a hypothetical fourth down following a zero-yard third-down result in more than half of 200 bootstrap draws. For charted-contested targets of at least 30 air yards passing this filter, the estimated arm-punt value exceeds the throwaway-and-punt value by 1.659 expected points per attempt (100-replicate game-bootstrap 95\% interval: 1.174 to 1.786; 194 plays). These are predictive standardized comparisons over observed eligible situations, not causal effects or player-specific recommendations. No eligible play produced a non-converting completion, so the separate fourth-down valuation branch for short completions was not used.
 \end{abstract}
 
 \section{Introduction}
@@ -35,7 +35,7 @@ The estimand is
 \begin{equation}
   \Delta EV(X) = EV_{\mathrm{pass}}(X) - EV_{\mathrm{throwaway+punt}}(X),
 \end{equation}
-where positive values favor the pass and values are measured from the original offense's perspective. The primary cutoff is 30 air yards, selected in the analysis plan before interpreting the results. Cutoffs of 25, 35, and 40 air yards and a completed-seasons-only scope are reported as sensitivity analyses.
+where positive values favor the pass and values are measured from the original offense's perspective. The primary cutoff is 30 air yards, selected in the analysis plan before interpreting the results. Cutoffs of 25, 35, and 40 air yards are reported as sensitivity analyses.
 
 \section{Data and study population}
 
@@ -87,31 +87,27 @@ Uncertainty intervals use a game-cluster bootstrap with 100 replicates. Games ar
 
 \section{Results}
 
-Table~\ref{tab:results} reports the estimated mean values for both strategies and their difference. In the filtered primary 30-yard sample, the arm-punt strategy has mean value 0.590 EP per attempt, compared with $-1.069$ EP for throwing away and punting. The estimated difference is +1.659 EP (95\% interval: +1.174 to +1.786). All 194 eligible plays received finite valuations. The completed-seasons-only estimate is +1.741 EP (153 plays; 95\% interval: +1.275 to +1.850).
+Table~\ref{tab:results} reports the estimated mean values for both strategies and their difference. In the filtered primary 30-yard sample, the arm-punt strategy has mean value 0.590 EP per attempt, compared with $-1.069$ EP for throwing away and punting. The estimated difference is +1.659 EP (95\% interval: +1.174 to +1.786). All 194 eligible plays received finite valuations.
 
 \begin{table}[htbp]
 \centering
-\caption{Strategy values by target-depth cutoff and season scope.}
+\caption{Strategy values by target-depth cutoff.}
 \label{tab:results}
 \small
-\begin{tabularx}{\textwidth}{lrrrrrY}
+\begin{tabularx}{\textwidth}{rrrrrY}
 \toprule
-Scope & Cutoff & $n$ & Arm pass & Throwaway + punt & Difference & 95\% interval \\
- & (yd) & & (EP) & (EP) & (EP) & \\
+Cutoff & $n$ & Arm pass & Throwaway + punt & Difference & 95\% interval \\
+(yd) & & (EP) & (EP) & (EP) & \\
 \midrule
-2022--2026, partial & 25 & 279 & 0.515 & $-1.077$ & 1.591 & [1.214, 1.633] \\
-2022--2026, partial & 30 & 194 & 0.590 & $-1.069$ & 1.659 & [1.174, 1.786] \\
-2022--2026, partial & 35 & 137 & 0.575 & $-1.069$ & 1.644 & [1.187, 1.754] \\
-2022--2026, partial & 40 & 92 & 0.556 & $-1.032$ & 1.588 & [0.946, 1.741] \\
-Completed 2022--2025 & 25 & 222 & 0.596 & $-1.096$ & 1.693 & [1.280, 1.836] \\
-Completed 2022--2025 & 30 & 153 & 0.648 & $-1.093$ & 1.741 & [1.275, 1.850] \\
-Completed 2022--2025 & 35 & 105 & 0.648 & $-1.090$ & 1.738 & [1.138, 1.885] \\
-Completed 2022--2025 & 40 & 69 & 0.574 & $-1.030$ & 1.604 & [0.891, 1.902] \\
+25 & 279 & 0.515 & $-1.077$ & 1.591 & [1.214, 1.633] \\
+30 & 194 & 0.590 & $-1.069$ & 1.659 & [1.174, 1.786] \\
+35 & 137 & 0.575 & $-1.069$ & 1.644 & [1.187, 1.754] \\
+40 & 92 & 0.556 & $-1.032$ & 1.588 & [0.946, 1.741] \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The point estimates are positive at every reported cutoff, and each game-bootstrap interval is above zero. The estimates are similar in direction when partial 2026 is omitted, although intervals widen at higher cutoffs as sample sizes fall. Adding the separately modeled PI branches increases the primary-cutoff mean advantage from the penalty-omitting estimate of 1.380 to 1.659 EP. Under the study's neutral EP assumptions and within situations where punt is the model-selected fourth-down action after zero gain, the expected value of the deep contested attempt exceeds that of an immediate throwaway followed by a punt. The size of this advantage should be interpreted alongside probability-model validation and the study's sample-selection limits.
+The point estimates are positive at every reported cutoff, and each game-bootstrap interval is above zero. Intervals widen at higher cutoffs as sample sizes fall. Adding the separately modeled PI branches increases the primary-cutoff mean advantage from the penalty-omitting estimate of 1.380 to 1.659 EP. Under the study's neutral EP assumptions and within situations where punt is the model-selected fourth-down action after zero gain, the expected value of the deep contested attempt exceeds that of an immediate throwaway followed by a punt. The size of this advantage should be interpreted alongside probability-model validation and the study's sample-selection limits.
 
 \subsection{Observed throwaways in qualifying situations}
 
@@ -163,7 +159,7 @@ Fourth, the public EP and fourth-down models are evaluated under a fixed neutral
 
 \section{Conclusion}
 
-Using public EP valuation and separately estimated outcome probabilities and conditional distributions, including recovered DPI and OPI branches, this study finds an estimated +1.659 expected-points advantage for a 30-yard-or-deeper charted-contested third-down pass over throwing away and punting in states where the public fourth-down model recommends a punt after zero gain, with a game-bootstrap 95\% interval from +1.174 to +1.786. The completed-seasons-only estimate is +1.741 EP. The result demonstrates a reproducible way to translate football outcome distributions into a decision-relevant value comparison. It should be interpreted as a league-wide predictive estimate for observed situations, not as causal proof that any individual quarterback should attempt the pass.
+Using public EP valuation and separately estimated outcome probabilities and conditional distributions, including recovered DPI and OPI branches, this study finds an estimated +1.659 expected-points advantage for a 30-yard-or-deeper charted-contested third-down pass over throwing away and punting in states where the public fourth-down model recommends a punt after zero gain, with a game-bootstrap 95\% interval from +1.174 to +1.786. The result demonstrates a reproducible way to translate football outcome distributions into a decision-relevant value comparison. It should be interpreted as a league-wide predictive estimate for observed situations, not as causal proof that any individual quarterback should attempt the pass.
 
 \section*{Reproducibility}
 
