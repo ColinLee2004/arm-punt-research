@@ -22,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-On third down, a quarterback facing a long distance to gain may attempt a deep pass into tight coverage rather than throw the ball away and preserve the option to punt. This study estimates the league-average expected-points difference between those strategies using National Football League play-by-play data from 2022 through the partial 2026 season. Regularized multinomial models estimate clean pass-outcome and pass-interference probabilities separately; conditional empirical distributions represent the resulting states, including defensive pass-interference enforcement yards. League-wide regression trees model interception-return length, completion yards after catch, and punt value. Resulting possession states are evaluated with the public \texttt{nflfastR} expected-points model under a fixed neutral game context. Eligibility also requires that the public \texttt{nfl4th} model select punt on a hypothetical fourth down following a zero-yard third-down result in more than half of 200 bootstrap draws. For charted-contested targets of at least 30 air yards passing this filter, the estimated arm-punt value exceeds the throwaway-and-punt value by 1.659 expected points per attempt (100-replicate game-bootstrap 95\% interval: 1.174 to 1.786; 194 plays). These are predictive standardized comparisons over observed eligible situations, not causal effects or player-specific recommendations. No eligible play produced a non-converting completion, so the separate fourth-down valuation branch for short completions was not used.
+On third down, a quarterback facing a long distance to gain may attempt a deep pass into tight coverage rather than throw the ball away and preserve the option to punt. This study estimates the league-average expected-points difference between those strategies using National Football League play-by-play data from 2022 through the partial 2026 season. Regularized multinomial models estimate clean pass-outcome and pass-interference probabilities separately; conditional empirical distributions represent the resulting states, including defensive pass-interference enforcement yards. League-wide regression trees model interception-return length, completion yards after catch, and punt value. Resulting possession states are evaluated with the public \texttt{nflfastR} expected-points model under a fixed neutral game context. Eligibility also requires that the public \texttt{nfl4th} model select punt on a hypothetical fourth down following a zero-yard third-down result in more than half of 200 bootstrap draws. For charted-contested targets of at least 30 air yards passing this filter, the estimated arm-punt value exceeds the throwaway-and-punt value by 1.659 expected points per attempt (100-replicate game-bootstrap 95\% interval: 1.174 to 1.786; 194 plays).
 \end{abstract}
 
 \section{Introduction}
@@ -109,36 +109,6 @@ Cutoff & $n$ & Arm pass & Throwaway + punt & Difference & 95\% interval \\
 
 The point estimates are positive at every reported cutoff, and each game-bootstrap interval is above zero. Intervals widen at higher cutoffs as sample sizes fall. Adding the separately modeled PI branches increases the primary-cutoff mean advantage from the penalty-omitting estimate of 1.380 to 1.659 EP. Under the study's neutral EP assumptions and within situations where punt is the model-selected fourth-down action after zero gain, the expected value of the deep contested attempt exceeds that of an immediate throwaway followed by a punt. The size of this advantage should be interpreted alongside probability-model validation and the study's sample-selection limits.
 
-\subsection{Observed throwaways in qualifying situations}
-
-The primary 30-air-yard sample contains 194 charted-contested or DPI-qualified plays, and none is marked as a throwaway by FTN. Because the primary definition requires a contested target or accepted DPI, throwaways are outside that sample by construction. For a descriptive comparison across 2022--2026 (with 2026 partial), a supplemental screen adds FTN-flagged throwaways with at least 30 recorded air yards and applies the same zero-gain fourth-down punt filter. This expanded screen contains 202 plays: eight FTN-flagged throwaways, 123 regular incompletions, and 131 total incompletions. Each throwaway was associated with a different quarterback, so no quarterback had more than one in this sample. The passer labels below are abbreviations parsed from the play descriptions; the packaged data does not provide a structured passer-name field.
-
-\begin{table}[htbp]
-\centering
-\caption{Quarterbacks with an FTN-flagged throwaway in the supplemental screen.}
-\small
-\begin{tabular}{lrrr}
-\toprule
-Quarterback label & Screened plays & Throwaways & Share \\
-\midrule
-C.Williams & 2 & 1 & 50.0\% \\
-T.Heinicke & 2 & 1 & 50.0\% \\
-R.Wilson & 4 & 1 & 25.0\% \\
-S.Howell & 4 & 1 & 25.0\% \\
-B.Nix & 6 & 1 & 16.7\% \\
-D.Prescott & 6 & 1 & 16.7\% \\
-A.Rodgers & 7 & 1 & 14.3\% \\
-P.Mahomes & 15 & 1 & 6.7\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{quote}
-\textbf{Suggested future application:} ``The FTN throwaway flag separates deliberate disposal from ordinary incompletions. In this expanded screen, eight 30-plus-air-yard, punt-eligible attempts were flagged as throwaways, with one occurrence for each of eight quarterbacks. These plays are leads for reviewing pressure, receiver separation, and film to ask whether a downfield option was available; the data alone do not show that a receiver was open or that a throw would have been preferable.''
-\end{quote}
-
-Recorded air yards on a throwaway do not necessarily identify an intended target or a viable receiver option. The quarterback-level denominators are small and should not be interpreted as stable tendencies. Row-level observations are included in the reproducibility tables.
-
 \subsection{Illustrative situation}
 
 For a 42-air-yard target on third-and-19 from the offense's own 43-yard line, the zero-gain fourth-down state has a punt-best share of 1.00, so the situation passes the eligibility filter. The combined model assigns probabilities of 50.61\% to an incompletion, 19.70\% to a converting completion, 13.53\% to an interception, 11.88\% to accepted DPI, 4.17\% to a passing touchdown, and 0.10\% to OPI. The conditional EP values for these branches are respectively $-0.541$, 4.253, $-0.941$, 3.170, 5.817, and $-0.541$. Their probability-weighted contributions are $-0.274$, 0.838, $-0.127$, 0.377, 0.243, and approximately $-0.001$ EP, summing to 1.055 EP for the arm punt. The predicted punt value at the original line is $-0.541$ EP, yielding an estimated advantage of +1.597 EP for this illustrative state. DPI is valued from its enforcement-yard distribution and automatic first-down state, not as an ordinary catch or incompletion. This is a model-based scenario prediction, not a causal estimate or a player-specific recommendation.
@@ -153,9 +123,7 @@ The results do not identify a universal decision threshold. The reported primary
 
 \section{Limitations}
 
-First, the arm-punt sample is observational and selected both by the contested/depth criteria and the public fourth-down punt filter. The positive estimates should be read as standardized predictive comparisons for observed eligible attempts, not as causal treatment effects. Second, the filtered primary sample contains 194 plays, including 15 interceptions. The conditional interception model draws strength from league-wide plays, but rare tails remain uncertain. Third, the outcome model's cross-season average log loss and Brier score are reported as validation summaries, but further calibration plots and subgroup checks would be useful before applying the model operationally.
-
-Fourth, the public EP and fourth-down models are evaluated under a fixed neutral context. Real game decisions may depend on score, clock, weather, and team strength. Fifth, the bootstrap holds public EP and \texttt{nfl4th} fixed, so intervals do not include uncertainty in those models. Sixth, 602 of 9,966 punts lack sufficient data to calculate the modeled outcome value, and 2026 is partial. DPI records with unrecoverable target depth are excluded from the PI model, and penalty-model validation reflects the class imbalance of rare penalty events. The primary DPI valuation uses recorded enforcement yards and first-down status; unusual enforcement cases or charting gaps may remain. No observed non-converting completion activated the separate short-completion continuation branch.
+Estimates are observational predictions for 194 eligible plays selected by charting, depth, and fourth-down criteria; they are not causal effects and may not generalize to other situations. The analysis uses a fixed neutral context and holds public EP and \texttt{nfl4th} fixed during bootstrapping, so intervals omit uncertainty in those models; rare outcomes and 602 punts without usable value data add uncertainty. The 2026 season is partial, DPI records with unrecoverable target depth are excluded, and no observed non-converting completion activated the continuation branch. Further calibration and subgroup checks would be needed before operational use.
 
 \section{Conclusion}
 
@@ -163,7 +131,7 @@ Using public EP valuation and separately estimated outcome probabilities and con
 
 \section*{Reproducibility}
 
-The analysis is implemented in \texttt{scripts/run\_public\_analysis.R}; the situation-level scorer is \texttt{scripts/predict\_arm\_punt.R}. Input CSVs, model coverage, bootstrap results, and validation tables are stored in the project repository. The analysis can be reproduced without connecting to the source RDS database. The main result table is in \texttt{outputs/tables/public\_model\_strategy\_results.csv}. The throwaway screen and quarterback-level descriptive counts are in \texttt{outputs/tables/arm\_punt\_throwaway\_situations.csv} and \texttt{outputs/tables/arm\_punt\_throwaway\_quarterback\_counts.csv}.
+The analysis is implemented in \texttt{scripts/run\_public\_analysis.R}; the situation-level scorer is \texttt{scripts/predict\_arm\_punt.R}. Input CSVs, model coverage, bootstrap results, and validation tables are stored in the project repository. The analysis can be reproduced without connecting to the source RDS database. The main result table is in \texttt{outputs/tables/public\_model\_strategy\_results.csv}.
 
 \begin{thebibliography}{9}
 \bibitem{Yurko2019}
